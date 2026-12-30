@@ -190,9 +190,9 @@ function note(key) { if (!S.notes.includes(key)) S.notes.push(key); }
 
 /* ---------- one night ---------- */
 const PLACES = {
-  kitchen:  { label: "The kitchen",  first: "kitchen1", again: "kitchen2", look: "kitchenLook", pick: "kitchenPick", right: "soot",  good: "kitchenRight", bad: "kitchenWrong", told: "kitchenTold", item: "letter",  verb: "Search under the hearthstones" },
-  garden:   { label: "The garden",   first: "garden1",  again: "garden2",  look: "gardenLook",  pick: "gardenPick",  right: "kneel", good: "gardenRight",  bad: "gardenWrong",  told: "gardenTold",  item: "ribbon",  verb: "Try to reach the ribbon" },
-  ballroom: { label: "The dance floor", first: "ball1", again: "ball2",    look: "ballLook",    pick: "ballPick",    right: "ashes", good: "ballRight",    bad: "ballWrong",    told: "ballTold",    item: "slipper", verb: "Answer the Prince" }
+  kitchen:  { label: "The kitchen",  first: "kitchen1", again: "kitchen2", look: "kitchenLook", pick: "kitchenPick", right: "soot",  good: "kitchenRight", bad: "kitchenWrong", told: "kitchenTold", item: "letter",  short: "the letter",  verb: "Search under the hearthstones" },
+  garden:   { label: "The garden",   first: "garden1",  again: "garden2",  look: "gardenLook",  pick: "gardenPick",  right: "kneel", good: "gardenRight",  bad: "gardenWrong",  told: "gardenTold",  item: "ribbon",  short: "the ribbon",  verb: "Try to reach the ribbon" },
+  ballroom: { label: "The dance floor", first: "ball1", again: "ball2",    look: "ballLook",    pick: "ballPick",    right: "ashes", good: "ballRight",    bad: "ballWrong",    told: "ballTold",    item: "slipper", short: "the slipper", verb: "Answer the Prince" }
 };
 const has = i => !!S.items[i];
 const hasAll = () => has("ribbon") && has("letter") && has("slipper");
@@ -214,15 +214,29 @@ async function night() {
     const left = 60 - S.time;
     prompt("", left <= 10 ? `${left} minutes left. The dancers are slowing down.` : "Where do you go?");
     const v = await choose([
-      ...Object.entries(PLACES).map(([k, p]) => ({ label: p.label, value: k, cost: has(p.item) ? "found" : RULES.walk + " min", off: has(p.item) })),
+      ...Object.entries(PLACES).map(([k, p]) => ({
+        label: S.got[p.item] && !has(p.item) ? p.label + ": get " + p.short : p.label, value: k, off: has(p.item),
+        cost: has(p.item) ? "found" : RULES.walk + (S.got[p.item] ? (S.told ? RULES.actHelped : RULES.act) : 0) + " min"
+      })),
       { label: "Talk to the party", value: "party", cost: RULES.talk + " min" },
       { label: hasAll() ? "Take all three to her" : S.loop === 1 ? "Wait for midnight" : "Go and sit with her", value: "her" }
     ]);
     if (v === "her") went = true;
     else if (v === "party") await party();
+    else if (S.got[PLACES[v].item]) await fetchItem(v);
     else await place(v);
   }
   return midnight(went);
+}
+
+// once you know the trick, one tap is enough
+async function fetchItem(k) {
+  const p = PLACES[k];
+  spend(RULES.walk + (S.told ? RULES.actHelped : RULES.act));
+  await play("known");
+  AUDIO.chime();
+  S.items[p.item] = true;
+  await say("", `You have: ${ITEMS[p.item].name}.`, "have" + p.item);
 }
 
 async function place(k) {
@@ -234,7 +248,7 @@ async function place(k) {
     const act = S.told ? RULES.actHelped : RULES.act;
     prompt("", S.told ? "The others are right behind you." : "What do you do?");
     const v = await choose([
-      ...(S.got[p.item] ? [{ label: "Do what worked before", value: "known", cost: act + " min" }] : [{ label: p.verb, value: "try", cost: act + " min" }]),
+      { label: p.verb, value: "try", cost: act + " min" },
       { label: ["Look around", "Keep looking", "Look closer"][S.looks[k] || 0] || "Look again", value: "look", cost: RULES.talk + " min" },
       { label: "Leave", value: "leave" }
     ]);
@@ -247,7 +261,7 @@ async function place(k) {
       continue;
     }
     if (S.told) await play(p.told);
-    const right = v === "known" ? (await play("known"), true) : (await play(p.pick)) === p.right;
+    const right = (await play(p.pick)) === p.right;
     if (right) {
       spend(act); await play(p.good);
       S.items[p.item] = true; S.got[p.item] = true;
