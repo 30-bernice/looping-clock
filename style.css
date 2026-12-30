@@ -47,6 +47,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #title{background:linear-gradient(#0c0a1400 30%,#0c0a14e6 72%);cursor:default}
 #title h1{font:clamp(52px,15vw,96px)/.95 Fell,serif;color:var(--gold);text-shadow:0 4px 24px #000}
 #title p{font-size:20px;text-shadow:0 2px 8px #000}
+#title .heads{font-size:16px;color:#cfc4da}
 #titleBtns{display:flex;flex-direction:column;gap:10px;width:min(320px,100%);margin-top:8px}
 #titleBtns button{font-size:20px;min-height:52px}
 #titleBtns button:first-child{background:var(--gold);color:#20142c}
@@ -85,7 +86,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .rise{animation:rise 9s ease-out both}
 @keyframes rise{from{transform:translateY(130px)}}
 .shake{animation:shake .4s}
-@keyframes shake{20%{transform:translate(-9px,4px)}40%{transform:translate(8px,-5px)}60%{transform:translate(-6px,-3px)}80%{transform:translate(4px,3px)}}
+@keyframes shake{25%{transform:translate(-4px,1px)}50%{transform:translate(3px,-1px)}75%{transform:translate(-2px,1px)}}
 
 @media (max-width:380px){#loop{font-size:14px}#slip{display:none}}
 @media (max-height:520px){

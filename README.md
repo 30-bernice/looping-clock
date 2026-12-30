@@ -20,8 +20,8 @@ Import this repo, leave the preset as "Other" and click Deploy.
 ## Solution (spoilers)
 <details><summary>How to reach the good ending</summary>
 
-1. Reach loop 12 or later (loop 20 is the last).
-2. Party: "Tell them everything". Tank has a child's drawing, Mage failed the exam, Leader is quitting.
+1. Reach loop 5 or later (loop 20 is the last).
+2. Party: "Tell them everything" (from loop 4). Tank has a child's drawing, Mage failed the exam, Leader is quitting.
 3. Garden: kneel and wait. Kitchen: the stone black with soot. Dance floor: "a girl who sleeps by the ashes".
 4. Go to her before midnight. Blades: Tank. Music: Mage. Dancers: Leader. Bleeding: heal her.
 5. Give her the ribbon, then the letter, then the slipper.

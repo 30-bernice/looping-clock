@@ -4,8 +4,9 @@ const $ = id => document.getElementById(id);
 
 /* ---------- rules you can tweak ---------- */
 const RULES = {
-  firstChance: 12,   // the earliest loop she can be saved
+  firstChance: 5,    // the earliest loop she can be saved
   lastLoop: 20,      // the slipper shatters at the end of this one
+  canTell: 4,        // the earliest loop you can tell the party the truth
   before: 300,       // midnights she lived through before you came
   walk: 5, act: 10, actHelped: 5, talk: 5, mistake: 10, hearts: 3,
   dawdle: 3          // looks in one night before she mentions it
@@ -262,7 +263,7 @@ async function party() {
   prompt("", S.told ? "They know. They're with you." : "Who do you talk to?");
   const v = await choose([
     ...["tank", "mage", "leader"].map(id => ({ label: cap(id), value: id, cost: RULES.talk + " min" })),
-    ...(S.loop > 8 && !S.told ? [{ label: "Tell them everything", value: "tell", cost: RULES.talk + " min" }] : []),
+    ...(S.loop >= RULES.canTell && !S.told ? [{ label: "Tell them everything", value: "tell", cost: RULES.talk + " min" }] : []),
     { label: "Never mind", value: "no" }
   ]);
   if (v === "no") return;
@@ -313,7 +314,7 @@ async function midnight(went) {
     else if (!ready) await play("mid" + n);
     else {
       if (n !== 3) await playUntilBell("mid" + n);
-      await play(n >= 10 ? "nearAlmost" : "nearEarly"); await ending("near"); S.lost = true;
+      await play(n === RULES.firstChance - 1 ? "nearAlmost" : "nearEarly"); await ending("near"); S.lost = true;
     }
   }
   if (n >= RULES.lastLoop) { await play("badEnd"); return "bad"; }

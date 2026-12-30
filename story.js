@@ -22,9 +22,9 @@ const NOTES = {
   slipper: "Only I remember. Her glass slipper gains a crack every time the night resets.",
   dancers: "The dancers wear guild badges. They were parties like ours.",
   kill:    "Killing her does nothing. The night just starts again.",
-  stone:   "Kitchen: she scrubbed every stone except the one she hid things under.",
+  stone:   "Kitchen: she scrubbed every stone except the one she hid things under. It'll be the dirty one.",
   tree:    "Garden: the tree by her mother's grave doesn't like people in a hurry.",
-  prince:  "Ballroom: the Prince thinks she's a princess. He never asked who she really was.",
+  prince:  "Ballroom: the Prince never asked who she really was, or where she slept. The kitchen could tell him.",
   wish:    "Nobody cursed her. She wished the night would never end, and meant it completely.",
   order:   "If I give her life back, do it in order: her mother, then herself, then tonight.",
   tell:    "She thinks I should tell the others the truth. I'd need proof they can't argue with.",
@@ -97,18 +97,27 @@ intro4: `
 @bg black
 A clock ticks. Three cracks.
 Tank [smile]: You should've worn armour.
-You killed her last night. It's eleven o'clock, and the waltz is playing.
-Healer: Can we just... look around? No fighting. Please.
-Leader: You sound like you've already lost.
+Healer: ...worn armour. Listen. We've done this before.
+Leader: Are you feeling all right?
+Healer: Mage, you're about to say it's an illusion.
+Mage [shock]: ...Lucky guess.
+Leader: If it's true, the boss is doing it. We kill her and it stops.
+Healer: You tried. Last night. It doesn't.
+Leader: Then we try harder.
+Tank [soft]: Hey. Whatever this is, I'll stand in front of you. Okay?
+Healer: You did. Every time.
+Healer: ...Never mind. Bad dream.
+Tank: You sure?
+Healer: I should've worn armour.
 @bg ballroom
 `,
 intro5: `
 @bg black
 A clock ticks. Four cracks.
-Healer: S-class, and it's a party.
 Tank [smile]: You should've worn armour.
-It's easier if you give them their lines.
 @bg ballroom
+Something is different.
+It takes you a moment to find it. She isn't at the top of the stairs. She's at the bottom, looking for you.
 `,
 intro6: `
 @bg black
@@ -131,19 +140,9 @@ Healer: We have an hour. Look around. I know.
 intro8: `
 @bg black
 A clock ticks. Seven cracks.
+Healer: S-class, and it's a party.
 Tank [smile]: You should've worn armour.
-Healer: ...worn armour. Listen. We've done this before.
-Leader: Are you feeling all right?
-Healer: Mage, you're about to say it's an illusion.
-Mage [shock]: ...Lucky guess.
-Leader: If it's true, the boss is doing it. We kill her and it stops.
-Healer: You tried. Loop three. It doesn't.
-Leader: Then we try harder.
-Tank [soft]: Hey. Whatever this is, I'll stand in front of you. Okay?
-Healer: You did. Every time.
-Healer: ...Never mind. Bad dream.
-Tank: You sure?
-Healer: I should've worn armour.
+It's easier if you give them their lines.
 @bg ballroom
 `,
 intro9: `
@@ -172,10 +171,9 @@ The crying dancer passes you, right on time. You nod to them. It feels rude not 
 intro12: `
 @bg black
 A clock ticks. Eleven cracks.
-Tank [smile]: You should've worn armour.
+You start laughing a second before the joke.
+Tank [smile]: You should've... okay, wow. I haven't even said it yet.
 @bg ballroom
-Something is different.
-It takes you a moment to find it. She isn't at the top of the stairs. She's at the bottom, looking for you.
 `,
 intro13: `
 @bg black
@@ -260,22 +258,22 @@ kitchen2: `
 The kitchen. Blue fire, cold floor, one folded blanket.
 `,
 kitchenLook: `
-The floor shines. She must have scrubbed it on her knees, every day, for years.
+The floor shines. She must have scrubbed it on her knees, every day, for years. Every stone but one, black with soot, right at the back.
+@note stone
 A girl with no room and no lock. You wonder where she kept anything that mattered.
-You could lift one of the hearthstones, if you knew which. The fire doesn't look friendly.
+You could lift one of the hearthstones. The fire doesn't look friendly.
 `,
 kitchenLook2: `
-You look longer than you need to.
-There are scratches inside the hearth, low down, where you'd only see them lying on the floor. Tally marks, in neat groups of five.
-You count to ninety. After that they stop being neat.
+There are little marks inside the hearth, low down. A tally, in neat groups of five.
+You count to ninety. After that she stopped keeping it neat.
 `,
 kitchenLook3: `
-You find the end of the tally. The last mark is fresh. There's still dust falling from it.
-You don't remember kneeling down.
-There's grit under your fingernails.
+You find the end of the tally. Next to the last mark, someone has drawn a very small face.
+It might be smiling. It's hard to draw with ash.
+You think it might be you.
 `,
 kitchenLook4: `
-Shining floor. One folded blanket. The tally hasn't changed. You check it twice, to be sure.
+Shining floor. One folded blanket. You straighten the corner of it before you go on.
 `,
 
 kitchenPick: `
@@ -317,19 +315,20 @@ The garden. The grave, the hazel tree, the ribbon. The thorns turn towards you a
 gardenLook: `
 The headstone has no name you can read. The grass in front is worn down in the shape of two knees.
 When you step closer, the thorns grow. When you step back, they stop.
+Whoever came here used to stay for a while.
+@note tree
 `,
 gardenLook2: `
-There are birds in the hazel tree. A whole row of them, perfectly still.
-You wave a hand. Nothing. You take a step to the left.
-Every one of them is still facing you.
+There are birds asleep in the hazel tree, a whole row of them, all leaning the same way.
+They're leaning towards the grave.
 `,
 gardenLook3: `
-You look at the worn patch in front of the grave again. Two dents in the grass, where she used to kneel.
-There are four now.
-You measure the new ones against your own knees, and then wish you hadn't.
+Someone has left a white flower on the grave. It's fresh.
+You look around. There aren't any flowers in this garden.
+She must still come here. Maybe she doesn't remember why.
 `,
 gardenLook4: `
-The grave, the tree, the birds. You've stopped expecting them to blink.
+The grave, the tree, the birds. It's quiet here. You can see why she liked it.
 `,
 
 gardenPick: `
@@ -377,19 +376,21 @@ You look at the dancers instead. Really look.
 Under the silk, one is wearing scorched boots. Another has a guild badge. The crying one has a healer's hands.
 @note dancers
 They aren't part of the dungeon. They came to clear it.
+The Prince looks right past them. He asks whose shoe it is. He never asks who she was, or where she slept.
+@note prince
 `,
 ballLook2: `
-You watch one couple go all the way round the room. When they pass you, the dancer's lips are moving.
+You watch one couple go all the way round the room. When they pass you, one dancer's lips are moving.
 You wait for them to come round again. It's the same two words.
-Don't watch.
+Keep going.
 `,
 ballLook3: `
-There's a gap in the third row. The dancers turn around it carefully, as if someone's already standing there.
-It's about your height.
-You look down. Your foot is keeping time.
+There's a gap in the third row. The dancers turn around it carefully, as if they're saving it for someone.
+The one who's always crying catches your eye, and shakes their head. Just slightly.
+Not you. Not yet.
 `,
 ballLook4: `
-One, two, three. One, two, three. You catch your foot doing it again.
+One, two, three. One, two, three. The crying one gives you a tiny nod as they go by.
 `,
 
 ballPick: `
@@ -532,14 +533,13 @@ Leader [soft]: Tell us what you need.
 
 // these play when you spend three or more looks in one night
 lookLate: `
-You're still looking when the light changes. You forgot there was a clock.
+You're still looking when the first bell starts to turn. You forgot there was a clock.
 `,
 idleFirst: `
 @bg stairs
 @clock 11:59
-There's someone at the top of the stairs, behind the dancers. You get the feeling they've been there a while.
-They're standing exactly the way you were standing. Same tilt of the head. Same hands.
-Then they notice you've noticed, and stop.
+There's someone at the top of the stairs, behind the dancers. You get the feeling they've been watching you look at things.
+When you look up, they look away.
 `,
 idle1: `
 @bg stairs
@@ -606,10 +606,14 @@ Leader: Her what?
 The cut you healed is back.
 Cinderella [sad]: It always comes back.
 Cinderella [soft]: But thank you for noticing it was gone.
+Healer: What did you do? Before all this.
+Cinderella [neutral]: I cleaned. I scrubbed every stone in that kitchen but one. If a stone is clean, somebody looks under it.
+@note stone
+Healer: What was under it?
+Cinderella [sad]: I used to know that.
 @bg shatter
 @clock 12:00
 @bell
-She closes her eyes before the glass does.
 `,
 mid3: `
 @bg stairs
@@ -619,10 +623,10 @@ Cinderella [smile]: Oh, good. It's been a while since anyone was angry.
 `,
 mid3after: `
 @bg shatter
-The Leader's sword finds her. She looks down at it, politely.
+The Leader's sword reaches her, and she comes apart like a dropped glass. There's no blood. She just looks tired.
 Cinderella [closed]: That's ninety-two.
 Healer: Ninety-two what?
-She falls. The room holds its breath. For one second you think it might be over.
+Then she's gone. The room holds its breath. For one second you think it might be over.
 @clock 12:00
 @bell
 @note kill
@@ -632,18 +636,40 @@ The bell rings anyway.
 mid4: `
 @bg stairs
 @clock 11:59
-You sit down on the step below her. Nobody's ever done that, by the look on her face.
-Healer: What did you do? Before all this.
-Cinderella [neutral]: I cleaned.
-Cinderella [smile]: I scrubbed every stone in that kitchen but one. If a stone is clean, somebody looks under it.
-Healer: What was under it?
-@note stone
-Cinderella [sad]: I don't... I used to know that.
+She sits down beside you. Beside, not above.
+Cinderella [neutral]: You didn't tell them this time.
+Healer: I did. Then I took it back.
+Cinderella [sad]: I stopped telling people too. You told them about me, and about the clock. Did you ever try telling them something about themselves?
+@note tell
+She holds out her cut hand.
+Cinderella [neutral]: Do the thing.
+* "It'll just come back." => mid4back
+* Heal her without a word => .
+You heal her. For once, she watches you instead of the clock.
+Healer: Who did this to you?
+Cinderella [sad]: Nobody. It was one minute to twelve, and I was happy, and I thought... don't let this night end.
+Cinderella [cry]: I've never meant anything so much. And it didn't.
+@note wish
+Cinderella [soft]: If someone ever handed me my life back, I'd want it in order. My mother first. Then me. Then tonight.
+@note order
 @bg shatter
 @clock 12:00
 @bell
 `,
 mid5: `
+@bg stairs
+@clock 11:59
+She meets you at the bottom step, holding up one hand with the fingers spread.
+Cinderella [soft]: Five. I've been counting on my fingers. I've run out of hand.
+Healer: You were looking for me.
+Cinderella [shock]: I was, wasn't I? I wanted to know if you'd come. I haven't wanted to know anything in so long.
+Cinderella [soft]: Nobody's ever remembered me for five whole nights.
+Cinderella [neutral]: I think if somebody asked me now, properly, I might listen.
+@bg shatter
+@clock 12:00
+@bell
+`,
+mid6: `
 @bg stairs
 @clock 11:59
 Cinderella [neutral]: You smell like grass.
@@ -657,7 +683,23 @@ Cinderella [sad]: She did my hair. That's all I've got left. Hands, doing my hai
 @clock 12:00
 @bell
 `,
-mid6: `
+mid7: `
+@bg stairs
+@clock 11:59
+Tank is halfway up the stairs when the music changes. They stop, turn around, and begin to waltz.
+Healer: What did you do?
+Cinderella [broken]: You always come up with the same face. I wanted to see a different one.
+Healer: Tank hates dancing.
+Cinderella [neutral]: They'll be back in a minute. They won't even remember.
+Healer: They're scared now, though.
+Her smile goes out like a candle. The music lets go, and Tank sits down hard on the step.
+Cinderella [sad]: ...I'd forgotten that part.
+Cinderella [sad]: I'm sorry. Will you tell them I'm sorry?
+@bg shatter
+@clock 12:00
+@bell
+`,
+mid8: `
 @bg stairs
 @clock 11:59
 Healer: Your Prince keeps asking everyone the same question.
@@ -670,56 +712,18 @@ Cinderella [sad]: Because then he'd know where I sleep.
 @clock 12:00
 @bell
 `,
-mid7: `
-@bg stairs
-@clock 11:59
-@glass
-@shake
-Tank goes down before you've reached the first step.
-Cinderella [broken]: There. That's new.
-Healer: Why did you do that?
-Cinderella [broken]: You always come up the stairs with the same face. I wanted to see another one.
-You're on your knees, hands glowing, and it's not working, and she's watching you the way people watch snow.
-Healer: They have someone waiting at home.
-Cinderella [shock]: They'll be back in a minute.
-Healer: It still hurt them.
-Her smile goes out like a candle.
-Cinderella [sad]: ...I'd forgotten that part.
-@bg shatter
-@clock 12:00
-@bell
-`,
-mid8: `
-@bg stairs
-@clock 11:59
-She sits down beside you. Beside, not above.
-Cinderella [neutral]: You didn't tell them this time.
-Healer: I did. Then I took it back.
-Cinderella [sad]: I stopped telling people too.
-Healer: When?
-Cinderella [neutral]: I don't remember.
-She holds out her cut hand.
-Cinderella [neutral]: Do the thing.
-* "It'll just come back." => mid8back
-* Heal her without a word => .
-You heal her. For once, she watches you instead of the clock.
-@bg shatter
-@clock 12:00
-@bell
-`,
-mid8back: `
+mid4back: `
 Cinderella [soft]: I know. Do it anyway.
 `,
 mid9: `
 @bg stairs
 @clock 11:59
-Healer: Who did this to you?
-Cinderella [smile]: Everyone asks that. They want a witch. They bring such nice swords.
-Cinderella [sad]: It was one minute to twelve. I was happy. I thought about the kitchen, and the cold floor, and I thought...
-Cinderella [cry]: Don't let this night end.
-Cinderella [cry]: I didn't say it to anyone. I just meant it. I've never meant anything so much.
-@note wish
-Cinderella [broken]: And it didn't. Nobody did this to me. I asked.
+Cinderella [neutral]: You're counting under your breath.
+Healer: It's the waltz. It's been stuck in my head for a week.
+Cinderella [smile]: You're counting it wrong. Give me your hands.
+She stands on the bottom step and shows you. You step on her foot twice.
+Cinderella [closed]: You're terrible at this.
+She laughs. It surprises both of you. It isn't the laugh she uses for guests.
 @bg shatter
 @clock 12:00
 @bell
@@ -727,11 +731,12 @@ Cinderella [broken]: And it didn't. Nobody did this to me. I asked.
 mid10: `
 @bg stairs
 @clock 11:59
-Cinderella [neutral]: Do you know what they all bring me? The slipper. They run up and wave it at me like I'm a door.
-Healer: What should they bring?
-Cinderella [neutral]: If someone handed me my life back, I'd want it in order. My mother first. Then me. Then tonight.
-Cinderella [soft]: You can't start a story at the ball.
-@note order
+Cinderella [neutral]: Tell me something about outside. Something small.
+Healer: Bread, in the morning. You can smell it before you're properly awake.
+Cinderella [soft]: I used to be up before the bread.
+Healer: You could sleep in.
+Cinderella [shock]: ...Could I?
+She thinks about that until the bell.
 @bg shatter
 @clock 12:00
 @bell
@@ -744,7 +749,7 @@ Cinderella [closed]: I can only hold it for a minute. I wanted you to hear it.
 Healer: Hear what?
 Cinderella [closed]: Nothing.
 You sit in it together. It's the best thing you've ever heard.
-Cinderella [soft]: That's eleven nights you've stayed. Nobody's ever stayed for twelve.
+Cinderella [soft]: I've been practising. I didn't have anyone to show.
 @bg shatter
 @clock 12:00
 @bell
@@ -752,12 +757,8 @@ Cinderella [soft]: That's eleven nights you've stayed. Nobody's ever stayed for 
 mid12: `
 @bg stairs
 @clock 11:59
-She meets you at the bottom step.
-Cinderella [soft]: Twelve. I counted.
-Healer: You were looking for me.
-Cinderella [shock]: I was, wasn't I? I wanted to know if you'd come. I haven't wanted to know anything in so long.
 She looks past you, at the others.
-Cinderella [neutral]: Do they know? How tired you are?
+Cinderella [neutral]: Do they know how tired you are?
 Healer: It's easier if they don't.
 Cinderella [sad]: That's what I said. Around the fortieth.
 @note tell

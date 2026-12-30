@@ -16,11 +16,11 @@ const AUDIO = (() => {
     if (!timer) { next = ctx.currentTime + .1; timer = setInterval(schedule, 120); }
   }
 
-  function tone(freq, at, len, vol, type = "sine", bus = master) {
+  function tone(freq, at, len, vol, type = "sine", bus = master, soft = .008) {
     const o = ctx.createOscillator(), g = ctx.createGain();
     o.type = type; o.frequency.value = freq;
     g.gain.setValueAtTime(0, at);
-    g.gain.linearRampToValueAtTime(vol, at + .008);
+    g.gain.linearRampToValueAtTime(vol, at + soft);
     g.gain.exponentialRampToValueAtTime(.0001, at + len);
     o.connect(g).connect(bus); o.start(at); o.stop(at + len + .05);
   }
@@ -54,11 +54,11 @@ const AUDIO = (() => {
     hush(h) { if (ctx) h ? ctx.suspend() : ctx.resume(); },
     bell() {
       if (!ctx) return; const t = ctx.currentTime;
-      [[1, .3, 3.4], [2.01, .16, 2.4], [2.76, .1, 1.6], [5.4, .05, .8]].forEach(([r, v, l]) => tone(130 * r, t, l, v));
+      [[1, .19, 3.4], [2.01, .1, 2.4], [2.76, .05, 1.6]].forEach(([r, v, l]) => tone(130 * r, t, l, v, "sine", master, .04));
     },
     glass() {
       if (!ctx) return; const t = ctx.currentTime;
-      for (let i = 0; i < 12; i++) tone(1800 + Math.random() * 4200, t + Math.random() * .22, .12 + Math.random() * .3, .05, "triangle");
+      for (let i = 0; i < 12; i++) tone(1800 + Math.random() * 4200, t + Math.random() * .22, .12 + Math.random() * .3, .022, "triangle");
     },
     chime() { if (!ctx) return; const t = ctx.currentTime; [72, 76, 79, 84].forEach((n, i) => tone(hz(n), t + i * .11, 1.4, .11)); },
     tick() { if (!ctx) return; const t = ctx.currentTime; tone(2100, t, .05, .09, "square"); tone(1500, t + .5, .05, .07, "square"); }

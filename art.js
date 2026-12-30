@@ -10,7 +10,7 @@ const ART = (() => {
     const eye = x => shut
       ? `<path d="M${x - 10} ${y}q10 8 20 0" fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>`
       : `<ellipse cx="${x}" cy="${y}" rx="9" ry="${wide ? 11 : 8.5}" fill="#fffaf2"/>
-         <circle cx="${x}" cy="${y + (expr === "sad" || expr === "cry" ? 2 : 0)}" r="${wide ? 3.6 : 6}" fill="${iris}"/>
+         <circle cx="${x}" cy="${y + (expr === "sad" || expr === "cry" ? 2 : 0)}" r="${wide ? 4.8 : 6}" fill="${iris}"/>
          <circle cx="${x + 2}" cy="${y - 3}" r="1.8" fill="#fff"/>
          <path d="M${x - 11} ${y - (wide ? 6 : 3)}q11 -${wide ? 11 : 9} 22 0" fill="none" stroke="${ink}" stroke-width="3.4" stroke-linecap="round"/>`;
     const tilt = { sad: 5, cry: 6, soft: 2, shock: 2, broken: 3 }[expr] || 0;
