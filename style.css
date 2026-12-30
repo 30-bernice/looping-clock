@@ -1,0 +1,27 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#050408;color:#f3ecdc;font-family:Georgia,"Times New Roman",serif;overscroll-behavior:none}
+#game{position:relative;display:flex;flex-direction:column;height:100vh;height:100dvh;max-width:520px;margin:0 auto;overflow:hidden;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;transition:background .6s}
+.black{background:#08070d}
+.ballroom{background:radial-gradient(circle at 50% 20%,#6b4a1f,#2a1730 55%,#0c0a14)}
+.stairs{background:repeating-linear-gradient(0deg,#0000 0 34px,#ffffff0d 34px 36px),linear-gradient(#1d2547,#0c0a14)}
+.shatter{background:radial-gradient(circle at 50% 40%,#7a1f34,#150810 65%)}
+#hud{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 14px 8px;font-size:14px}
+#clock{font-size:22px;letter-spacing:2px;color:#ffd98a;min-width:70px}
+#loop{flex:1;text-align:center;opacity:.85}
+button{font:inherit;color:inherit;background:#ffffff14;border:1px solid #ffffff3d;border-radius:10px;cursor:pointer}
+#skip{min-height:44px;padding:0 12px}
+#skip[aria-pressed="true"]{background:#ffd98a;color:#1a1224}
+#stage{flex:1;min-height:0;position:relative;display:flex;align-items:flex-end;justify-content:center}
+#glow{position:absolute;width:70%;aspect-ratio:1;border-radius:50%;bottom:10%;background:radial-gradient(#ffe6b055,#0000 70%)}
+#figure{position:relative;height:88%;max-width:80%;opacity:0;transition:opacity .35s;fill:currentColor}
+#figure g{display:none}
+#box{margin:0 10px calc(10px + env(safe-area-inset-bottom));padding:16px;min-height:190px;max-height:55%;overflow-y:auto;background:#120e1ee6;border:1px solid #ffd98a55;border-radius:16px}
+#name{min-height:20px;margin-bottom:6px;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#ffd98a}
+#text{font-size:18px;line-height:1.55}
+.narration{font-style:italic;opacity:.82}
+#choices{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+#choices button{min-height:48px;padding:10px 14px;text-align:left;font-size:16px}
+#next{margin-top:12px;text-align:right;font-size:12px;opacity:.5}
+button:focus-visible{outline:2px solid #ffd98a}
+@media (max-height:520px){#stage{display:none}#box{flex:1;max-height:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
