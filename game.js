@@ -29,7 +29,7 @@ const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "e
 const cap = s => s[0].toUpperCase() + s.slice(1);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
-const history = [];
+const spoken = [];
 
 function fill(t) {
   return t.replace(/\{(\w+)\}/g, (m, k, at) => {
@@ -99,7 +99,7 @@ async function say(speaker, line, key) {
   line = fill(line);
   const old = seen.has(key);
   seen.add(key);
-  history.push([speaker, line]); if (history.length > 120) history.shift();
+  spoken.push([speaker, line]); if (spoken.length > 120) spoken.shift();
   $("name").textContent = speaker;
   $("text").className = speaker ? "" : "narration";
   $("choices").replaceChildren();
@@ -413,7 +413,7 @@ function menu() {
   const p = $("panel");
   const items = Object.keys(ITEMS).filter(has).map(k => `<li><b>${ITEMS[k].name}.</b> ${ITEMS[k].hint}</li>`).join("");
   const notes = S.notes.map(k => `<li>${NOTES[k]}</li>`).join("");
-  const log = history.slice(-40).map(([w, l]) => `<li>${w ? `<b>${w}:</b> ` : ""}${l}</li>`).join("");
+  const log = spoken.slice(-40).map(([w, l]) => `<li>${w ? `<b>${w}:</b> ` : ""}${l}</li>`).join("");
   p.innerHTML = `<div><div class="row"><button data-a="close">Back to the game</button><button data-a="sound" aria-pressed="${sound}">Sound: ${sound ? "on" : "off"}</button><button data-a="title">Save and quit</button></div>
     <h2>Carrying tonight</h2>${items ? `<ul>${items}</ul>` : `<p class="empty">Nothing yet. Whatever you find goes back at midnight.</p>`}
     <h2>What I remember</h2>${notes ? `<ul>${notes}</ul>` : `<p class="empty">Nothing yet.</p>`}
