@@ -5,7 +5,7 @@ const $ = id => document.getElementById(id);
 /* ---------- rules you can tweak ---------- */
 const RULES = {
   firstChance: 5,    // the earliest loop she can be saved
-  lastLoop: 10,      // the slipper shatters at the end of this one
+  lastLoop: 20,      // the slipper shatters at the end of this one
   nudgeFrom: 5,      // when the Healer starts reminding you what's missing
   canTell: 4,        // the earliest loop you can tell the party the truth
   before: 300,       // midnights she lived through before you came
@@ -320,7 +320,7 @@ async function midnight(went) {
   const ready = went && hasAll(), n = S.loop, last = n === RULES.lastLoop;
   if (hasAll() && !went) await play("late");
   // she notices when you waste a night looking around
-  else if (went && !ready && !last && S.dawdle >= RULES.dawdle) {
+  else if (went && !ready && !last && n !== 18 && S.dawdle >= RULES.dawdle) {
     if (n === 1) await play("idleFirst");
     else if (S.idled < 3) { S.idled++; await play("idle" + S.idled); }
   }
@@ -340,13 +340,16 @@ async function midnight(went) {
   } else {
     // loops 1 and 3 always happen, because the story needs them
     if (n === 1) await play("mid1");
-    else if (n === 3) { await play("mid3"); await battle(3, true); await play("mid3after"); }
+    else if (n === 3) {
+      if (went) { await play("mid3"); await battle(3, true); } else await play("mid3late");
+      await play("mid3after");
+    }
     else {
       if (n === 2 || n === 4) S.owed.push(n);      // talks too important to miss
       if (went) await play("mid" + (S.owed.shift() || n));
       else await play(S.lates ? "tooLateAgain" : "tooLate");
     }
-    if (!went && !S.lates++) await ending("late");
+    if (!went) { S.lates++; await ending("late"); }   // running out of time is a bad ending
   }
   if (last) { await play("badEnd"); return "bad"; }
   return "again";
