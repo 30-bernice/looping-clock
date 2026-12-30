@@ -5,7 +5,8 @@ const $ = id => document.getElementById(id);
 /* ---------- rules you can tweak ---------- */
 const RULES = {
   firstChance: 5,    // the earliest loop she can be saved
-  lastLoop: 20,      // the slipper shatters at the end of this one
+  lastLoop: 10,      // the slipper shatters at the end of this one
+  nudgeFrom: 5,      // when the Healer starts reminding you what's missing
   canTell: 4,        // the earliest loop you can tell the party the truth
   before: 300,       // midnights she lived through before you came
   walk: 5, act: 10, actHelped: 5, talk: 5, mistake: 10, hearts: 3,
@@ -22,7 +23,7 @@ const seen = new Set(disk.get("seen", []));
 const endings = new Set(disk.get("endings", []));
 let sound = disk.get("sound", true);
 
-const fresh = () => ({ loop: 1, time: 0, at: "start", items: {}, told: false, notes: [], got: {}, visited: {}, talked: {}, looks: {}, dawdle: 0, idled: 0, believed: false, lost: false });
+const fresh = () => ({ loop: 1, time: 0, at: "start", items: {}, told: false, notes: [], got: {}, visited: {}, talked: {}, looks: {}, dawdle: 0, idled: 0, lates: 0, owed: [], believed: false, lost: false });
 let S = fresh();
 const save = at => { S.at = at; disk.set("save", S); disk.set("seen", [...seen]); };
 
@@ -77,11 +78,12 @@ function aimHands(t) {
   document.querySelectorAll(".hand-m").forEach(e => e.style.transform = `rotate(${m * 6}deg)`);
   document.querySelectorAll(".hand-h").forEach(e => e.style.transform = `rotate(${(h % 12) * 30 + m / 2}deg)`);
 }
+const cracks = n => Math.round(n * 20 / RULES.lastLoop);   // spreads the drawn cracks over the whole game
 const clockText = () => S.time >= 60 ? "12:00" : "11:" + String(S.time).padStart(2, "0");
 function hud() {
   setClock(clockText());
   $("loop").textContent = "Loop " + S.loop;
-  $("slip").innerHTML = S.loop > 1 ? ART.slipper(S.loop - 1) : "";
+  $("slip").innerHTML = S.loop > 1 ? ART.slipper(cracks(S.loop - 1)) : "";
 }
 function shake() {
   if (calm) return;
@@ -190,9 +192,9 @@ function note(key) { if (!S.notes.includes(key)) S.notes.push(key); }
 
 /* ---------- one night ---------- */
 const PLACES = {
-  kitchen:  { label: "The kitchen",  first: "kitchen1", again: "kitchen2", look: "kitchenLook", pick: "kitchenPick", right: "soot",  good: "kitchenRight", bad: "kitchenWrong", told: "kitchenTold", item: "letter",  verb: "Search under the hearthstones" },
-  garden:   { label: "The garden",   first: "garden1",  again: "garden2",  look: "gardenLook",  pick: "gardenPick",  right: "kneel", good: "gardenRight",  bad: "gardenWrong",  told: "gardenTold",  item: "ribbon",  verb: "Try to reach the ribbon" },
-  ballroom: { label: "The dance floor", first: "ball1", again: "ball2",    look: "ballLook",    pick: "ballPick",    right: "ashes", good: "ballRight",    bad: "ballWrong",    told: "ballTold",    item: "slipper", verb: "Answer the Prince" }
+  kitchen:  { label: "The kitchen",  first: "kitchen1", again: "kitchen2", look: "kitchenLook", pick: "kitchenPick", right: "soot",  good: "kitchenRight", bad: "kitchenWrong", told: "kitchenTold", item: "letter",  short: "the letter",  verb: "Search under the hearthstones" },
+  garden:   { label: "The garden",   first: "garden1",  again: "garden2",  look: "gardenLook",  pick: "gardenPick",  right: "kneel", good: "gardenRight",  bad: "gardenWrong",  told: "gardenTold",  item: "ribbon",  short: "the ribbon",  verb: "Try to reach the ribbon" },
+  ballroom: { label: "The dance floor", first: "ball1", again: "ball2",    look: "ballLook",    pick: "ballPick",    right: "ashes", good: "ballRight",    bad: "ballWrong",    told: "ballTold",    item: "slipper", short: "the slipper", verb: "Answer the Prince" }
 };
 const has = i => !!S.items[i];
 const hasAll = () => has("ribbon") && has("letter") && has("slipper");
@@ -205,6 +207,7 @@ async function night() {
     $("box").hidden = false; $("hud").hidden = false;
     await play("intro" + S.loop);
     if (S.lost) { S.lost = false; await play("again"); }
+    if (S.loop >= RULES.nudgeFrom) await nudge();
   }
   $("box").hidden = false; $("hud").hidden = false; hud();
 
@@ -212,17 +215,39 @@ async function night() {
   while (S.time < 60 && !went) {
     save("hub"); setBg("ballroom"); hideFigure();
     const left = 60 - S.time;
-    prompt("", left <= 10 ? `${left} minutes left. The dancers are slowing down.` : "Where do you go?");
+    prompt("", left <= 10 ? `${left} minutes left. Don't be late for her.` : "Where do you go?");
     const v = await choose([
-      ...Object.entries(PLACES).map(([k, p]) => ({ label: p.label, value: k, cost: has(p.item) ? "found" : RULES.walk + " min", off: has(p.item) })),
+      ...Object.entries(PLACES).map(([k, p]) => ({
+        label: S.got[p.item] && !has(p.item) ? p.label + ": get " + p.short : p.label, value: k, off: has(p.item),
+        cost: has(p.item) ? "found" : RULES.walk + (S.got[p.item] ? (S.told ? RULES.actHelped : RULES.act) : 0) + " min"
+      })),
       { label: "Talk to the party", value: "party", cost: RULES.talk + " min" },
       { label: hasAll() ? "Take all three to her" : S.loop === 1 ? "Wait for midnight" : "Go and sit with her", value: "her" }
     ]);
     if (v === "her") went = true;
     else if (v === "party") await party();
+    else if (S.got[PLACES[v].item]) await fetchItem(v);
     else await place(v);
   }
   return midnight(went);
+}
+
+async function nudge() {
+  const item = ["letter", "ribbon", "slipper"].find(i => !S.got[i]);
+  const mate = ["tank", "mage", "leader"].find(m => !S.notes.includes(m));
+  if (item) await play("nudge" + cap(item));
+  if (!S.believed) await play("nudge" + (mate ? cap(mate) : "Tell"));
+  else if (!item) await play("nudgeReady");
+}
+
+// once you know the trick, one tap is enough
+async function fetchItem(k) {
+  const p = PLACES[k];
+  spend(RULES.walk + (S.told ? RULES.actHelped : RULES.act));
+  await play("known");
+  AUDIO.chime();
+  S.items[p.item] = true;
+  await say("", `You have: ${ITEMS[p.item].name}.`, "have" + p.item);
 }
 
 async function place(k) {
@@ -234,7 +259,7 @@ async function place(k) {
     const act = S.told ? RULES.actHelped : RULES.act;
     prompt("", S.told ? "The others are right behind you." : "What do you do?");
     const v = await choose([
-      ...(S.got[p.item] ? [{ label: "Do what worked before", value: "known", cost: act + " min" }] : [{ label: p.verb, value: "try", cost: act + " min" }]),
+      { label: p.verb, value: "try", cost: act + " min" },
       { label: ["Look around", "Keep looking", "Look closer"][S.looks[k] || 0] || "Look again", value: "look", cost: RULES.talk + " min" },
       { label: "Leave", value: "leave" }
     ]);
@@ -247,7 +272,7 @@ async function place(k) {
       continue;
     }
     if (S.told) await play(p.told);
-    const right = v === "known" ? (await play("known"), true) : (await play(p.pick)) === p.right;
+    const right = (await play(p.pick)) === p.right;
     if (right) {
       spend(act); await play(p.good);
       S.items[p.item] = true; S.got[p.item] = true;
@@ -292,10 +317,10 @@ async function tell() {
 
 /* ---------- midnight ---------- */
 async function midnight(went) {
-  const ready = went && hasAll(), n = S.loop;
+  const ready = went && hasAll(), n = S.loop, last = n === RULES.lastLoop;
   if (hasAll() && !went) await play("late");
-  // she notices when you waste a night (not on 18, when you barely know her, or the last)
-  else if (!ready && S.dawdle >= RULES.dawdle && n !== 18 && n !== RULES.lastLoop) {
+  // she notices when you waste a night looking around
+  else if (went && !ready && !last && S.dawdle >= RULES.dawdle) {
     if (n === 1) await play("idleFirst");
     else if (S.idled < 3) { S.idled++; await play("idle" + S.idled); }
   }
@@ -305,19 +330,25 @@ async function midnight(went) {
     if (r === "good") return "good";
     if (r === "near") await ending("near");
     S.lost = r === "near";
-  } else if (n === RULES.lastLoop) {
-    /* nothing left but the bad ending, below */
+  } else if (last) {
+    /* nothing left but the final ending, below */
   } else if (ready && n === 1) {
     await play("nearFirst"); await ending("near"); S.lost = true;
+  } else if (ready) {
+    if (n !== 3) await playUntilBell("mid" + n);
+    await play(n === RULES.firstChance - 1 ? "nearAlmost" : "nearEarly"); await ending("near"); S.lost = true;
   } else {
-    if (n === 3 && !ready) { await play("mid3"); await battle(3, true); await play("mid3after"); }
-    else if (!ready) await play("mid" + n);
+    // loops 1 and 3 always happen, because the story needs them
+    if (n === 1) await play("mid1");
+    else if (n === 3) { await play("mid3"); await battle(3, true); await play("mid3after"); }
     else {
-      if (n !== 3) await playUntilBell("mid" + n);
-      await play(n === RULES.firstChance - 1 ? "nearAlmost" : "nearEarly"); await ending("near"); S.lost = true;
+      if (n === 2 || n === 4) S.owed.push(n);      // talks too important to miss
+      if (went) await play("mid" + (S.owed.shift() || n));
+      else await play(S.lates ? "tooLateAgain" : "tooLate");
     }
+    if (!went && !S.lates++) await ending("late");
   }
-  if (n >= RULES.lastLoop) { await play("badEnd"); return "bad"; }
+  if (last) { await play("badEnd"); return "bad"; }
   return "again";
 }
 
@@ -348,7 +379,7 @@ async function battle(rounds, lesson) {
 async function finale() {
   if (!S.told) { await play("nearAlone"); return "near"; }
   await play("fin1");
-  if (!await battle(5)) { await play("nearBattle"); return "lost"; }
+  if (!await battle(4)) { await play("nearBattle"); return "lost"; }
   await play("finAsh");
 
   const left = ["slipper", "letter", "ribbon"], right = ["ribbon", "letter", "slipper"];
@@ -370,10 +401,10 @@ async function finale() {
 
 /* ---------- between nights ---------- */
 async function ending(kind) {
-  endings.add(kind); disk.set("endings", [...endings]); disk.set("seen", [...seen]);
+  endings.add(kind === "late" ? "bad" : kind); disk.set("endings", [...endings]); disk.set("seen", [...seen]);
   setSkip(false);
   const e = ENDINGS[kind], c = $("card");
-  c.innerHTML = `<small>${e.kind}</small><h2>${e.name}</h2><p>${e.line}</p><button type="button">${kind === "near" ? "Go back" : "Back to the title"}</button>`;
+  c.innerHTML = `<small>${e.kind}</small><h2>${e.name}</h2><p>${e.line}</p><button type="button">${kind === "near" || kind === "late" ? "Go back" : "Back to the title"}</button>`;
   c.hidden = false;
   await new Promise(r => c.querySelector("button").onclick = ev => { ev.stopPropagation(); r(); });
   c.hidden = true;
@@ -383,12 +414,12 @@ async function rewind() {
   S.loop++; S.time = 0; S.items = {}; S.told = false; S.dawdle = 0;
   save("start");
   $("box").hidden = true; $("hud").hidden = true; $("reset").hidden = false;
-  $("resetSlip").innerHTML = ART.slipper(S.loop - 2);
+  $("resetSlip").innerHTML = ART.slipper(cracks(S.loop - 2));
   $("resetText").textContent = "Loop " + (S.loop - 1);
   AUDIO.music(false);
   await sleep(skipping ? 200 : 800);
   AUDIO.glass();
-  $("resetSlip").innerHTML = ART.slipper(S.loop - 1);
+  $("resetSlip").innerHTML = ART.slipper(cracks(S.loop - 1));
   $("resetText").textContent = "Loop " + S.loop;
   await sleep(skipping ? 300 : 1300);
   $("reset").hidden = true;
@@ -413,7 +444,7 @@ function title() {
   setBg("stairs"); setClock("11:59");
   const old = disk.get("save", null), box = $("titleBtns");
   const btn = (label, fn) => { const b = document.createElement("button"); b.type = "button"; b.textContent = label; b.onclick = e => { e.stopPropagation(); fn(b); }; box.append(b); };
-  if (old) btn(`Continue: loop ${old.loop}`, () => { S = { ...fresh(), ...old }; bg = ""; run(); });
+  if (old) btn(`Continue: loop ${Math.min(old.loop, RULES.lastLoop)}`, () => { S = { ...fresh(), ...old }; S.loop = Math.min(S.loop, RULES.lastLoop); bg = ""; run(); });
   let sure = !old;
   btn("New game", b => {
     if (!sure) { sure = true; b.textContent = "Erase loop " + old.loop + " and start over?"; return; }

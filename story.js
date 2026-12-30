@@ -55,7 +55,7 @@ Tank [smile]: You should've worn armour.
 Gold light. A waltz. Hundreds of dancers, and none of them look over.
 Mage: No monsters, no traps. I don't like it.
 Leader: The clock says eleven. Dungeons like this one love a deadline.
-Leader: We have an hour. Look around, stay in earshot, and find the boss.
+Leader: We have an hour. Look around, but be at the stairs before midnight. Don't be late.
 `,
 intro2: `
 @bg black
@@ -123,128 +123,55 @@ intro6: `
 @bg black
 A clock ticks. Five cracks.
 Tank [smile]: You should've worn armour.
-Mage: You didn't jump when the doors slammed.
-Healer: They slam every time.
-Mage: They slammed once.
+You catch yourself mouthing it along with them.
 @bg ballroom
 `,
 intro7: `
 @bg black
 A clock ticks. Six cracks.
 Tank [smile]: You should've worn armour.
-You catch yourself mouthing it along with them.
-Leader: The clock says eleven...
-Healer: We have an hour. Look around. I know.
+Healer: Can we skip this part?
+Tank [sad]: ...Which part?
 @bg ballroom
 `,
 intro8: `
 @bg black
 A clock ticks. Seven cracks.
-Healer: S-class, and it's a party.
-Tank [smile]: You should've worn armour.
-It's easier if you give them their lines.
-@bg ballroom
-`,
-intro9: `
-@bg black
-A clock ticks. Eight cracks.
-Tank [smile]: You should've worn armour.
-You laugh in the right place. It's not hard. You know where it goes.
-@bg ballroom
-`,
-intro10: `
-@bg black
-A clock ticks. Nine cracks.
-Healer: S-class, and it's a party.
-Tank [smile]: You should've worn armour.
-Tank: ...You okay? You said that like you were reading it.
-Healer: I'm fine. Let's go.
-@bg ballroom
-`,
-intro11: `
-@bg black
-A clock ticks. Ten cracks.
-Tank [smile]: You should've worn armour.
-The crying dancer passes you, right on time. You nod to them. It feels rude not to.
-@bg ballroom
-`,
-intro12: `
-@bg black
-A clock ticks. Eleven cracks.
-You start laughing a second before the joke.
-Tank [smile]: You should've... okay, wow. I haven't even said it yet.
-@bg ballroom
-`,
-intro13: `
-@bg black
-A clock ticks. Twelve cracks.
-Tank [smile]: You should've worn armour.
-You forget to laugh.
-Tank [sad]: Tough crowd.
-@bg ballroom
-`,
-intro14: `
-@bg black
-A clock ticks. Thirteen cracks.
-Tank [smile]: You should've worn armour.
-Healer: Can we skip this part?
-Tank [sad]: ...Which part?
-@bg ballroom
-`,
-intro15: `
-@bg black
-A clock ticks. Fourteen cracks.
-Mage: Why are you already holding out your hand?
-You were about to catch the book. The one Mage always drops here.
-@shake
-Mage drops the book. You catch it.
-Mage [shock]: ...
-@bg ballroom
-`,
-intro16: `
-@bg black
-A clock ticks. Fifteen cracks.
-Tank [smile]: You should've worn...
-Healer: Armour. Yes. I know. Everyone knows.
-Nobody says anything for a while.
-@bg ballroom
-`,
-intro17: `
-@bg black
-A clock ticks. Sixteen cracks.
 Leader: You look exhausted. We only just got here.
 Healer: Did we?
 @bg ballroom
 `,
-intro18: `
+intro9: `
 @bg black
-A clock ticks. Seventeen cracks. There's hardly any slipper left between them.
+A clock ticks. Eight cracks. There's hardly any slipper left between them.
 Tank [smile]: You should've worn armour.
 You look at the person who said it. You know their face. It takes far too long to find the word.
 Healer: ...Tank.
 Tank [soft]: That's me.
 @bg ballroom
 `,
-intro19: `
+intro10: `
 @bg black
-A clock ticks. Eighteen cracks.
-Your feet are moving. One, two, three. One, two, three.
-Tank [sad]: Are you... dancing?
-@bg ballroom
-`,
-intro20: `
-@bg black
-A clock ticks. Nineteen cracks. When you breathe on the slipper, it creaks.
+A clock ticks. Nine cracks. When you breathe on the slipper, it creaks.
 Tank [smile]: You should've worn armour.
 Healer: I should have. I really should have.
 This is the last one. You can feel it.
 @bg ballroom
 `,
-
 again: `
 Healer: She let go. She was right there, and she let go.
 There's nobody to say it to. As far as they know, you've only just arrived.
 `,
+
+/* From loop 5, the Healer starts each night thinking about what's still missing. */
+nudgeLetter:  `Healer: The kitchen. There's one stone she never cleaned, and I still haven't looked under it.`,
+nudgeRibbon:  `Healer: The garden. That ribbon was her mother's. I should stop rushing at it and just sit down.`,
+nudgeSlipper: `Healer: The Prince still has her other slipper. He needs to hear who she really is, and where she sleeps.`,
+nudgeTank:    `Healer: I need the others to believe me. I should talk to Tank until I learn something only Tank would know.`,
+nudgeMage:    `Healer: I need the others to believe me. Mage is hiding something. I should talk to them again.`,
+nudgeLeader:  `Healer: I need the others to believe me. Leader keeps watching the door. I should ask why.`,
+nudgeTell:    `Healer: I know something about all three of them now. It's time to tell them everything.`,
+nudgeReady:   `Healer: I know where it all is, and they'll believe me. Tonight. Her mother first, then her, then the slipper.`,
 
 /* ---------- KITCHEN: the letter ---------- */
 
@@ -565,6 +492,27 @@ Healer: Didn't I?
 Cinderella [broken]: You used to flinch.
 `,
 
+// if you aren't with her when the clock runs out
+tooLate: `
+@bg shatter
+@clock 12:00
+@bell
+The bell catches you on the wrong side of the palace.
+The dancers stop. Then, all together, they hold out their hands to you.
+Cinderella [sad]: You didn't come.
+She waited on the stairs all night. You can tell, because there's a space swept clean beside her.
+@glass
+@hide
+Your feet start moving with the others. One, two, three. One, two, three.
+`,
+tooLateAgain: `
+@bg shatter
+@clock 12:00
+@bell
+Cinderella [sad]: I saved you a step.
+You're too far away to answer. One, two, three. One, two, three.
+`,
+
 late: `
 You have all three. You're on the wrong side of the room.
 The first bell rings before you reach the stairs.
@@ -672,113 +620,20 @@ Cinderella [neutral]: I think if somebody asked me now, properly, I might listen
 mid6: `
 @bg stairs
 @clock 11:59
-Cinderella [neutral]: You smell like grass.
-Healer: There's a garden.
-Cinderella [soft]: There's a tree. I planted it for my mother. I used to sit there until it stopped hurting.
-Cinderella [soft]: It never liked people who were in a hurry.
-@note tree
-Healer: What was she like?
-Cinderella [sad]: She did my hair. That's all I've got left. Hands, doing my hair.
+Cinderella [neutral]: You're counting under your breath.
+Healer: It's the waltz. It's been stuck in my head for days.
+Cinderella [smile]: You're counting it wrong. Give me your hands.
+She stands on the bottom step and shows you. You step on her foot twice.
+Cinderella [closed]: You're terrible at this.
+She laughs. It surprises both of you. It isn't the laugh she uses for guests.
+Cinderella [soft]: Tell me something about outside. Something small.
+Healer: Bread, in the morning. You can smell it before you're properly awake.
+She's still thinking about it when the bell goes.
 @bg shatter
 @clock 12:00
 @bell
 `,
 mid7: `
-@bg stairs
-@clock 11:59
-Tank is halfway up the stairs when the music changes. They stop, turn around, and begin to waltz.
-Healer: What did you do?
-Cinderella [broken]: You always come up with the same face. I wanted to see a different one.
-Healer: Tank hates dancing.
-Cinderella [neutral]: They'll be back in a minute. They won't even remember.
-Healer: They're scared now, though.
-Her smile goes out like a candle. The music lets go, and Tank sits down hard on the step.
-Cinderella [sad]: ...I'd forgotten that part.
-Cinderella [sad]: I'm sorry. Will you tell them I'm sorry?
-@bg shatter
-@clock 12:00
-@bell
-`,
-mid8: `
-@bg stairs
-@clock 11:59
-Healer: Your Prince keeps asking everyone the same question.
-Cinderella [smile]: Whose is this. Whose is this. For the first thirty nights I thought it was romantic.
-Cinderella [neutral]: He thinks I'm a princess. He never once asked who I was, and I never once corrected him.
-@note prince
-Healer: Why not?
-Cinderella [sad]: Because then he'd know where I sleep.
-@bg shatter
-@clock 12:00
-@bell
-`,
-mid4back: `
-Cinderella [soft]: I know. Do it anyway.
-`,
-mid9: `
-@bg stairs
-@clock 11:59
-Cinderella [neutral]: You're counting under your breath.
-Healer: It's the waltz. It's been stuck in my head for a week.
-Cinderella [smile]: You're counting it wrong. Give me your hands.
-She stands on the bottom step and shows you. You step on her foot twice.
-Cinderella [closed]: You're terrible at this.
-She laughs. It surprises both of you. It isn't the laugh she uses for guests.
-@bg shatter
-@clock 12:00
-@bell
-`,
-mid10: `
-@bg stairs
-@clock 11:59
-Cinderella [neutral]: Tell me something about outside. Something small.
-Healer: Bread, in the morning. You can smell it before you're properly awake.
-Cinderella [soft]: I used to be up before the bread.
-Healer: You could sleep in.
-Cinderella [shock]: ...Could I?
-She thinks about that until the bell.
-@bg shatter
-@clock 12:00
-@bell
-`,
-mid11: `
-@bg stairs
-@clock 11:59
-She lifts one hand, and the waltz stops. The dancers stop. You didn't know she could do that.
-Cinderella [closed]: I can only hold it for a minute. I wanted you to hear it.
-Healer: Hear what?
-Cinderella [closed]: Nothing.
-You sit in it together. It's the best thing you've ever heard.
-Cinderella [soft]: I've been practising. I didn't have anyone to show.
-@bg shatter
-@clock 12:00
-@bell
-`,
-mid12: `
-@bg stairs
-@clock 11:59
-She looks past you, at the others.
-Cinderella [neutral]: Do they know how tired you are?
-Healer: It's easier if they don't.
-Cinderella [sad]: That's what I said. Around the fortieth.
-@note tell
-@bg shatter
-@clock 12:00
-@bell
-`,
-mid13: `
-@bg stairs
-@clock 11:59
-Cinderella [neutral]: You didn't laugh at the joke.
-Healer: I've heard it thirteen times.
-Cinderella [sad]: I used to laugh too. I tried to laugh a little differently every night, so it'd feel like mine.
-Cinderella [sad]: Then one night I couldn't be bothered. That was the night I got lost, I think. Not the first one. That one.
-@note tell
-@bg shatter
-@clock 12:00
-@bell
-`,
-mid14: `
 @bg stairs
 @clock 11:59
 You reach for her hand. Nothing happens. No light at all.
@@ -791,7 +646,7 @@ Cinderella [soft]: There. It won't last either. I did it anyway.
 @clock 12:00
 @bell
 `,
-mid15: `
+mid8: `
 @bg stairs
 @clock 11:59
 Healer: What if we just stayed?
@@ -807,45 +662,10 @@ Cinderella [cry]: Mean it less than that.
 @clock 12:00
 @bell
 `,
-mid16: `
-@bg stairs
-@clock 11:59
-Cinderella [neutral]: I had no one to tell. That's the difference between us.
-Cinderella [soft]: You've got three people over there who would believe you if you gave them half a reason.
-Healer: They never do.
-Cinderella [neutral]: You've told them about me. About the clock. Have you ever told them something about themselves?
-@note tell
-@bg shatter
-@clock 12:00
-@bell
+mid4back: `
+Cinderella [soft]: I know. Do it anyway.
 `,
-mid17: `
-@bg stairs
-@clock 11:59
-She takes your wrist and turns the slipper to the light. Sixteen cracks.
-Cinderella [sad]: I shouldn't have given you this.
-Healer: You asked me to hold it.
-Cinderella [cry]: Drop it. You'll forget. You'll walk in laughing about armour and it'll be over quickly, and it won't hurt.
-Healer: And you?
-She doesn't answer.
-Healer: Then no.
-@bg shatter
-@clock 12:00
-@bell
-`,
-mid18: `
-@bg stairs
-@clock 11:59
-You're sitting on some stairs. There's a girl. You had something to tell her.
-Healer: Sorry. Why did I come here?
-Cinderella [cry]: You're a healer. I was bleeding, and you were dying, and you told me to hold still.
-Healer: Did it work?
-Cinderella [soft]: Every time.
-@bg shatter
-@clock 12:00
-@bell
-`,
-mid19: `
+mid9: `
 @bg stairs
 @clock 11:59
 Cinderella [neutral]: There's a space next to the crying one. In the third row. I noticed it tonight.
@@ -855,7 +675,6 @@ Cinderella [cry]: One more. You've got one more. Please don't be polite about it
 @clock 12:00
 @bell
 `,
-
 /* ---------- NEAR ENDINGS ---------- */
 
 nearFirst: `
@@ -1132,6 +951,7 @@ const BATTLE = {
 };
 
 const ENDINGS = {
+  late: { name: "One More Dance", kind: "Bad ending", line: "You ran out of night, and she waited on her own." },
   bad:  { name: "One More Dance", kind: "Bad ending",  line: "The slipper shattered. There's always room for one more dancer." },
   near: { name: "Just One More Minute", kind: "Near ending", line: "She was almost at the door." },
   good: { name: "Tomorrow", kind: "Good ending", line: "The clock struck one, and kept going." }
