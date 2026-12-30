@@ -264,6 +264,20 @@ The floor shines. She must have scrubbed it on her knees, every day, for years.
 A girl with no room and no lock. You wonder where she kept anything that mattered.
 You could lift one of the hearthstones, if you knew which. The fire doesn't look friendly.
 `,
+kitchenLook2: `
+You look longer than you need to.
+There are scratches inside the hearth, low down, where you'd only see them lying on the floor. Tally marks, in neat groups of five.
+You count to ninety. After that they stop being neat.
+`,
+kitchenLook3: `
+You find the end of the tally. The last mark is fresh. There's still dust falling from it.
+You don't remember kneeling down.
+There's grit under your fingernails.
+`,
+kitchenLook4: `
+Shining floor. One folded blanket. The tally hasn't changed. You check it twice, to be sure.
+`,
+
 kitchenPick: `
 You kneel by the blue fire. Which stone?
 * The one worn smooth => =worn
@@ -304,6 +318,20 @@ gardenLook: `
 The headstone has no name you can read. The grass in front is worn down in the shape of two knees.
 When you step closer, the thorns grow. When you step back, they stop.
 `,
+gardenLook2: `
+There are birds in the hazel tree. A whole row of them, perfectly still.
+You wave a hand. Nothing. You take a step to the left.
+Every one of them is still facing you.
+`,
+gardenLook3: `
+You look at the worn patch in front of the grave again. Two dents in the grass, where she used to kneel.
+There are four now.
+You measure the new ones against your own knees, and then wish you hadn't.
+`,
+gardenLook4: `
+The grave, the tree, the birds. You've stopped expecting them to blink.
+`,
+
 gardenPick: `
 The ribbon moves in a wind you can't feel.
 * Cut through the thorns => =cut
@@ -350,6 +378,20 @@ Under the silk, one is wearing scorched boots. Another has a guild badge. The cr
 @note dancers
 They aren't part of the dungeon. They came to clear it.
 `,
+ballLook2: `
+You watch one couple go all the way round the room. When they pass you, the dancer's lips are moving.
+You wait for them to come round again. It's the same two words.
+Don't watch.
+`,
+ballLook3: `
+There's a gap in the third row. The dancers turn around it carefully, as if someone's already standing there.
+It's about your height.
+You look down. Your foot is keeping time.
+`,
+ballLook4: `
+One, two, three. One, two, three. You catch your foot doing it again.
+`,
+
 ballPick: `
 Prince: Do you know whose this is?
 * "It's mine." => =mine
@@ -487,6 +529,41 @@ Leader [soft]: Tell us what you need.
 `,
 
 /* ---------- MIDNIGHT: one scene for every loop ---------- */
+
+// these play when you spend three or more looks in one night
+lookLate: `
+You're still looking when the light changes. You forgot there was a clock.
+`,
+idleFirst: `
+@bg stairs
+@clock 11:59
+There's someone at the top of the stairs, behind the dancers. You get the feeling they've been there a while.
+They're standing exactly the way you were standing. Same tilt of the head. Same hands.
+Then they notice you've noticed, and stop.
+`,
+idle1: `
+@bg stairs
+@clock 11:59
+Cinderella [neutral]: You just stood there tonight. Looking.
+Healer: I was trying to see what would happen.
+Cinderella [smile]: I did that for a while too.
+Cinderella [neutral]: Nothing happens. That's what happens.
+`,
+idle2: `
+@bg stairs
+@clock 11:59
+Cinderella [neutral]: You wasted it again.
+Healer: There's always another one.
+She looks at you for a long moment.
+Cinderella [sad]: I remember the night I first said that.
+`,
+idle3: `
+@bg stairs
+@clock 11:59
+Cinderella [neutral]: You didn't even hesitate this time. When the night started over.
+Healer: Didn't I?
+Cinderella [broken]: You used to flinch.
+`,
 
 late: `
 You have all three. You're on the wrong side of the room.

@@ -7,7 +7,8 @@ const RULES = {
   firstChance: 12,   // the earliest loop she can be saved
   lastLoop: 20,      // the slipper shatters at the end of this one
   before: 300,       // midnights she lived through before you came
-  walk: 5, act: 10, actHelped: 5, talk: 5, mistake: 10, hearts: 3
+  walk: 5, act: 10, actHelped: 5, talk: 5, mistake: 10, hearts: 3,
+  dawdle: 3          // looks in one night before she mentions it
 };
 
 /* ---------- saving ---------- */
@@ -20,7 +21,7 @@ const seen = new Set(disk.get("seen", []));
 const endings = new Set(disk.get("endings", []));
 let sound = disk.get("sound", true);
 
-const fresh = () => ({ loop: 1, time: 0, at: "start", items: {}, told: false, notes: [], got: {}, visited: {}, talked: {}, believed: false, lost: false });
+const fresh = () => ({ loop: 1, time: 0, at: "start", items: {}, told: false, notes: [], got: {}, visited: {}, talked: {}, looks: {}, dawdle: 0, idled: 0, believed: false, lost: false });
 let S = fresh();
 const save = at => { S.at = at; disk.set("save", S); disk.set("seen", [...seen]); };
 
@@ -233,11 +234,17 @@ async function place(k) {
     prompt("", S.told ? "The others are right behind you." : "What do you do?");
     const v = await choose([
       ...(S.got[p.item] ? [{ label: "Do what worked before", value: "known", cost: act + " min" }] : [{ label: p.verb, value: "try", cost: act + " min" }]),
-      { label: "Look around", value: "look", cost: RULES.talk + " min" },
+      { label: ["Look around", "Keep looking", "Look closer"][S.looks[k] || 0] || "Look again", value: "look", cost: RULES.talk + " min" },
       { label: "Leave", value: "leave" }
     ]);
     if (v === "leave") return;
-    if (v === "look") { spend(RULES.talk); await play(p.look); continue; }
+    if (v === "look") {
+      const n = S.looks[k] = Math.min(4, (S.looks[k] || 0) + 1);
+      S.dawdle++;
+      spend(RULES.talk); await play(p.look + (n > 1 ? n : ""));
+      if (S.time >= 60) await play("lookLate");
+      continue;
+    }
     if (S.told) await play(p.told);
     const right = v === "known" ? (await play("known"), true) : (await play(p.pick)) === p.right;
     if (right) {
@@ -286,6 +293,11 @@ async function tell() {
 async function midnight(went) {
   const ready = went && hasAll(), n = S.loop;
   if (hasAll() && !went) await play("late");
+  // she notices when you waste a night (not on 18, when you barely know her, or the last)
+  else if (!ready && S.dawdle >= RULES.dawdle && n !== 18 && n !== RULES.lastLoop) {
+    if (n === 1) await play("idleFirst");
+    else if (S.idled < 3) { S.idled++; await play("idle" + S.idled); }
+  }
 
   if (ready && n >= RULES.firstChance) {
     const r = await finale();
@@ -367,7 +379,7 @@ async function ending(kind) {
 }
 
 async function rewind() {
-  S.loop++; S.time = 0; S.items = {}; S.told = false;
+  S.loop++; S.time = 0; S.items = {}; S.told = false; S.dawdle = 0;
   save("start");
   $("box").hidden = true; $("hud").hidden = true; $("reset").hidden = false;
   $("resetSlip").innerHTML = ART.slipper(S.loop - 2);
