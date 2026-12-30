@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0c0a14">
 <title>Looping Clock</title>
-<meta name="description" content="A time-loop fairytale visual novel.">
+<meta name="description" content="Cinderella wished the night would never end. A time-loop fairytale visual novel.">
 <meta name="apple-mobile-web-app-title" content="Looping Clock">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
@@ -14,43 +14,40 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main id="game" class="black">
-  <header id="hud">
-    <div id="clock" aria-label="Clock">11:58</div>
-    <div id="loop"></div>
-    <button id="skip" type="button" aria-pressed="false">Skip seen</button>
+<div id="defs"></div>
+<main id="game">
+  <div id="bg"></div>
+  <div id="figure"></div>
+  <div id="vignette"></div>
+
+  <header id="hud" hidden>
+    <div id="clock">11:00</div>
+    <div id="loopInfo"><span id="slip"></span><span id="loop"></span></div>
+    <button id="skip" type="button" aria-pressed="false">Skip</button>
+    <button id="menuBtn" type="button">Menu</button>
   </header>
 
-  <div id="stage" aria-hidden="true">
-    <div id="glow"></div>
-    <svg id="figure" viewBox="0 0 200 260">
-      <g id="f-cinderella">
-        <circle cx="100" cy="52" r="26"/><circle cx="100" cy="22" r="14"/>
-        <path d="M82 84q18-10 36 0l-6 46q52 50 66 124H22q14-74 66-124z"/>
-      </g>
-      <g id="f-tank">
-        <circle cx="100" cy="50" r="28"/>
-        <path d="M42 100q58-30 116 0l-10 70-12 4v80H64v-80l-12-4z"/>
-      </g>
-      <g id="f-mage">
-        <path d="M100 4l34 56H66z"/><circle cx="100" cy="72" r="22"/>
-        <path d="M74 100q26-12 52 0l28 154H46z"/>
-      </g>
-      <g id="f-leader">
-        <circle cx="100" cy="52" r="26"/>
-        <path d="M64 92q36-18 72 0l24 130-26 4v28H66v-28l-26-4z"/>
-      </g>
-    </svg>
-  </div>
-
-  <section id="box">
+  <section id="box" hidden>
     <div id="name"></div>
     <p id="text" aria-live="polite"></p>
     <div id="choices"></div>
-    <div id="next">tap to continue</div>
+    <div id="next" aria-hidden="true">▾</div>
   </section>
+
+  <section id="title">
+    <h1>Looping Clock</h1>
+    <p>Cinderella wished the night would never end.</p>
+    <div id="titleBtns"></div>
+    <div id="endings"></div>
+  </section>
+
+  <section id="reset" hidden><div id="resetSlip"></div><div id="resetText"></div></section>
+  <section id="card" hidden></section>
+  <section id="panel" hidden role="dialog" aria-modal="true" aria-label="Menu"></section>
 </main>
 <script src="story.js"></script>
+<script src="art.js"></script>
+<script src="audio.js"></script>
 <script src="game.js"></script>
 </body>
 </html>
