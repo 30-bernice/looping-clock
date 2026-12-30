@@ -55,7 +55,7 @@ Tank [smile]: You should've worn armour.
 Gold light. A waltz. Hundreds of dancers, and none of them look over.
 Mage: No monsters, no traps. I don't like it.
 Leader: The clock says eleven. Dungeons like this one love a deadline.
-Leader: We have an hour. Look around, but be at the stairs before midnight. Don't be late.
+Leader: We have an hour. Look around, stay in earshot, and find the boss.
 `,
 intro2: `
 @bg black
@@ -121,6 +121,7 @@ It takes you a moment to find it. She isn't at the top of the stairs. She's at t
 `,
 intro6: `
 @bg black
+A clock ticks. Five cracks.
 Tank [smile]: You should've worn armour.
 Mage: You didn't jump when the doors slammed.
 Healer: They slam every time.
@@ -129,6 +130,7 @@ Mage: They slammed once.
 `,
 intro7: `
 @bg black
+A clock ticks. Six cracks.
 Tank [smile]: You should've worn armour.
 You catch yourself mouthing it along with them.
 Leader: The clock says eleven...
@@ -137,6 +139,7 @@ Healer: We have an hour. Look around. I know.
 `,
 intro8: `
 @bg black
+A clock ticks. Seven cracks.
 Healer: S-class, and it's a party.
 Tank [smile]: You should've worn armour.
 It's easier if you give them their lines.
@@ -144,12 +147,14 @@ It's easier if you give them their lines.
 `,
 intro9: `
 @bg black
+A clock ticks. Eight cracks.
 Tank [smile]: You should've worn armour.
 You laugh in the right place. It's not hard. You know where it goes.
 @bg ballroom
 `,
 intro10: `
 @bg black
+A clock ticks. Nine cracks.
 Healer: S-class, and it's a party.
 Tank [smile]: You should've worn armour.
 Tank: ...You okay? You said that like you were reading it.
@@ -158,18 +163,21 @@ Healer: I'm fine. Let's go.
 `,
 intro11: `
 @bg black
+A clock ticks. Ten cracks.
 Tank [smile]: You should've worn armour.
 The crying dancer passes you, right on time. You nod to them. It feels rude not to.
 @bg ballroom
 `,
 intro12: `
 @bg black
+A clock ticks. Eleven cracks.
 You start laughing a second before the joke.
 Tank [smile]: You should've... okay, wow. I haven't even said it yet.
 @bg ballroom
 `,
 intro13: `
 @bg black
+A clock ticks. Twelve cracks.
 Tank [smile]: You should've worn armour.
 You forget to laugh.
 Tank [sad]: Tough crowd.
@@ -177,6 +185,7 @@ Tank [sad]: Tough crowd.
 `,
 intro14: `
 @bg black
+A clock ticks. Thirteen cracks.
 Tank [smile]: You should've worn armour.
 Healer: Can we skip this part?
 Tank [sad]: ...Which part?
@@ -184,6 +193,7 @@ Tank [sad]: ...Which part?
 `,
 intro15: `
 @bg black
+A clock ticks. Fourteen cracks.
 Mage: Why are you already holding out your hand?
 You were about to catch the book. The one Mage always drops here.
 @shake
@@ -193,6 +203,7 @@ Mage [shock]: ...
 `,
 intro16: `
 @bg black
+A clock ticks. Fifteen cracks.
 Tank [smile]: You should've worn...
 Healer: Armour. Yes. I know. Everyone knows.
 Nobody says anything for a while.
@@ -200,6 +211,7 @@ Nobody says anything for a while.
 `,
 intro17: `
 @bg black
+A clock ticks. Sixteen cracks.
 Leader: You look exhausted. We only just got here.
 Healer: Did we?
 @bg ballroom
@@ -233,16 +245,6 @@ again: `
 Healer: She let go. She was right there, and she let go.
 There's nobody to say it to. As far as they know, you've only just arrived.
 `,
-
-/* From loop 5, the Healer starts each night thinking about what's still missing. */
-nudgeLetter:  `Healer: The kitchen. There's one stone she never cleaned, and I still haven't looked under it.`,
-nudgeRibbon:  `Healer: The garden. That ribbon was her mother's. I should stop rushing at it and just sit down.`,
-nudgeSlipper: `Healer: The Prince still has her other slipper. He needs to hear who she really is, and where she sleeps.`,
-nudgeTank:    `Healer: I need the others to believe me. I should talk to Tank until I learn something only Tank would know.`,
-nudgeMage:    `Healer: I need the others to believe me. Mage is hiding something. I should talk to them again.`,
-nudgeLeader:  `Healer: I need the others to believe me. Leader keeps watching the door. I should ask why.`,
-nudgeTell:    `Healer: I know something about all three of them now. It's time to tell them everything.`,
-nudgeReady:   `Healer: I know where it all is, and they'll believe me. Tonight. Her mother first, then her, then the slipper.`,
 
 /* ---------- KITCHEN: the letter ---------- */
 
